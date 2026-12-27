@@ -17,7 +17,7 @@ It is designed to simplify the process of metadata construction, file preparatio
 This tool automates the full pipeline:
 
 1. Metadata creation and validation (YAML-based)
-2. Optional preprocessing via hooks
+2. Optional preprocessing with `preprocess run`
 3. Dataset splitting or merging
 4. Hugging Face dataset repository construction
 5. Uploading and verifying on Hugging Face Hub
@@ -30,7 +30,7 @@ Especially helpful for **data scientists**, **AI engineers**, and **public secto
 
 * ✅ Modular CLI with [Typer](https://typer.tiangolo.com/) for each stage of processing
 * ✅ YAML-based metadata schema aligned with Hugging Face conventions
-* ✅ Custom preprocessing support using `hooks/preprocessing.py`
+* ✅ Built-in tabular preprocessing with `preprocess run`
 * ✅ Built-in Hugging Face-compatible repository builder
 * ✅ Upload automation with verification logic
 * ✅ Tabular handling (CSV, Excel) via Pandas
@@ -74,8 +74,8 @@ kopen-data-builder/
 ├── src/kopen_data_builder/
 │   ├── cli/               # Typer CLI commands
 │   ├── core/              # Core logic: validation, upload, split, build
-│   ├── hooks/             # Optional user preprocessing hook
-│   └── registry.py        # Metadata registry and helpers
+│   ├── __init__.py
+│   └── registry.py
 ├── tests/                 # Unit tests for CLI and core
 ├── docs/                  # Documentation site (built with MkDocs)
 ├── .github/workflows/     # Linting, test, and deploy workflows
@@ -93,7 +93,7 @@ kopen-data-builder/
 * KOGL types and public license types are supported (e.g., Type 1 KOGL, CC-BY-4.0).
 * The metadata document must include an accurate reference period (e.g., `2024-07-01 to 2024-12-31`) to reflect the update cycle.
 
-Example: See `docs/Metadata Guide.md` for a detailed template.
+See the [Metadata Guide](docs/metadata_guide.md) for a detailed template.
 
 ---
 
